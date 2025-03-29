@@ -1,0 +1,246 @@
+# General
+
+The mod tries to be modular and therefore all functionality has been split into different modules. There are some (static) core modules which can be used by all the other modules, but the modular approach comes in especially when it comes to having the mod change something with the game itself.
+
+# Modules
+
+## Core modules
+
+### HSElementHooker
+
+File: `hs-elementhooker.ts`  
+
+This module is intended to offer an easy way to basically `await` for `document.querySelector` to guarantee that the queried element is found in DOM. The same class also exposes a method called `watchElement`, which allows one to setup a more permanent (MutationObserver based) watch on an element in the DOM for value changes. The HSHepteracts module uses it to watch for changes in the hepteract meter values to update hepteract ratios whenever the user expands their hepteracts:
+
+```TypeScript
+HSElementHooker.watchElement(meter, (value) => {
+    if(boxName in self.#boxCounts) {
+        (self.#boxCounts as any)[boxName] = value;
+        
+        if(Object.values(self.#boxCounts).every(v => v > 0)) {
+            self.#hyperToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.hyperrealism);
+            self.#challengeToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.challenge);
+            self.#boostToAcceleratorRatio = Math.round(self.#boxCounts.accelerator / self.#boxCounts.acceleratorBoost);
+            self.#multiplierToAcceleratorRatio = Math.round(self.#boxCounts.accelerator / self.#boxCounts.multiplier);
+            self.#acceleratorToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.accelerator);
+
+            if(this.#ratioElementA && this.#ratioElementB && this.#ratioElementC) {
+                this.#ratioElementA.innerText = `CHR/HYP/CHL: 1 / ${self.#hyperToChronosRatio.toFixed(2)} / ${self.#challengeToChronosRatio.toFixed(2)}`;
+                this.#ratioElementB.innerText = `ACC/BST/MLT: 1 / ${self.#boostToAcceleratorRatio.toFixed(2)} / ${self.#multiplierToAcceleratorRatio.toFixed(2)}`;
+                this.#ratioElementC.innerText = `CHR/ACC: 1 / ${self.#acceleratorToChronosRatio.toFixed(2)}`;
+            }
+        }
+    } else {
+        HSLogger.warn(`Key ${boxName} not found in #boxCounts`, self.context);
+    }
+}, (value) => {
+    if(typeof value === 'string') {
+        const split = value.split('/');
+
+        try {
+            if(split && split[1]) {
+                return parseFloat(split[1]);
+            }
+        } catch (e) {
+            HSLogger.warn(`Parsing failed for ${split}`, self.context);
+            return '';
+        }
+    }
+    return '';
+});
+```
+
+The first callback `watchElement` takes is the callback for when the value changes. Optionally a second callback can be supplied which is a parser function for the element's value. The value is first parsed according to the supplied parser function and the parsed value is then passed to the value change callback.
+
+### HSLogger
+
+File: `hs-logger.ts`  
+
+This is your basic static class for logging things. It supports `log`, `warn` and `error` and includes a log level setting to suppress certain type of logs. It logs both to the console as well as the console found in the mod's panel.
+
+### Module Manager
+
+File: `hs-module-manager.ts`  
+
+This one shouldn't need too much changing (well it doesn't support disabling modules yet). The Module Manager is responsible for enabling different modules within the mod itself. It also keeps track of all the enabled modules and allows for querying the instance of some specific module. I've mostly used it for getting the reference to the HSUI module's instance:
+
+```JavaScript
+const hsui = this.#moduleManager.getModule<HSUI>('HSUI');
+```
+
+The module manager supports custom module load order, as well as "immediate initialization" of certain modules. These can both be defined in `index.ts`'s `enabledModules` listing. There should rarely be need for immediate initialization for most modules. `HSPrototypes` is a special case because it extends native js objects and needs to do that very early on.
+
+### HSSettings
+
+File: `hs-settings.ts`  
+Types: `hs-settings-types.ts`
+
+HSSettings module is responsible for:
+
+- Parsing settings from JSON
+- Building the settings panel with setting inputs
+- Binding appropriate events to setting changes and on/off toggles
+- Keeping internal settings states in sync with DOM
+- Handling `SettingActions` if any action is defined for a setting
+
+As of 29.3.2025, HSSettings settings aren't persistent between page or mod loads. I'll be implementing `localStorage` save/load at some point.
+
+### HSSettingAction
+
+File: `hs-setting-action.ts`  
+Types: `hs-settings-types.ts`
+
+Helper wrapper used with HSSettings, which encapsulates SettingActions and their functionality. SettingAction is some action which a setting should perform when either the setting value or the setting state (on/off) changes.
+
+SettingAction isn't needed for all settings, such as the hepteract quick expand cost protection setting, because the setting is only important when actually performing a quick expand. SettingAction is needed for e.g. setting the in-game achievement notification opacity, because "something should happen" immediately when the setting value or state is changed.
+
+### HSUI
+
+File: `hs-ui.ts`  
+Types: `hs-ui-types.ts`
+
+The HSUI module should probably be called HSPanel these days. It mostly contains code related to the mod's panel, but there are also a couple of methods that could come in handy.
+
+**Modals**
+
+The `Modal` method within HSUI can be used to open new modals. This is currently used e.g. to display the corruption reference sheet:
+
+```TypeScript
+hsui.Modal({ htmlContent: `<img class="hs-modal-img" src="${corruption_ref_b64}" />`, needsToLoad: true })
+```
+
+The method takes an optional option `needsToLoad` which should be set to true if the opened modal needs to spend time loading something such as an image. Here it is true because the corruption reference sheet is displayed as base64 encoded image and we need to wait for the image to load before we can get the true width and height of the modal to properly open the modal at the center of the screen.
+
+**injectStyle and injectHTML**
+
+HSUI exposes two static methods `injectStyle` and `injectHTML` for arbitrary CSS and HTML injections in to the page. The `ibjectHTML` function takes an optional second argument `injectFunction` if there is a need to control how exactly the html should be added to the page. HSHepteracts module uses this to inject it's hepteract ratio display like so:
+
+```TypeScript
+HSUI.injectHTML(this.#ratioElementHtml, (node) => {
+    const heptGridParent = self.#heptGrid?.parentNode;
+    heptGridParent?.insertBefore(node, self.#heptGrid as Node);
+});
+```
+
+### UI component system (HSUIC module)
+
+File: `hs-ui-components.ts`  
+Types: `hs-ui-types.ts`
+
+The mod implements a minimal "in house" UI component system (HSUIC). This means that for example, creating all of the contents for the mod's panel's Tab 3 looks like this:
+
+```JavaScript
+// BUILD TAB 3
+hsui.replaceTabContents(3, 
+	HSUIC.Div({ 
+	    class: 'hs-panel-setting-block', 
+	    html: [
+		HSUIC.Div({ class: 'hs-panel-setting-block-text', html: 'Expand cost protection' }),
+		HSUIC.Input({ class: 'hs-panel-setting-block-num-input', id: 'hs-setting-expand-cost-protection-value', type: HSInputType.NUMBER }),
+		HSUIC.Button({ class: 'hs-panel-setting-block-btn', id: 'hs-setting-expand-cost-protection-btn' }),
+	    ]
+	})
+);
+```
+
+Resulting in an HTML output like this:
+
+```html
+<div class="hs-panel-div hs-panel-setting-block">
+	<div class="hs-panel-div hs-panel-setting-block-text">Expand cost protection</div>
+	<input type="number" class="hs-panel-input-number hs-panel-setting-block-num-input" id="hs-setting-expand-cost-protection-value">
+	<div class="hs-panel-btn hs-panel-setting-block-btn" id="hs-setting-expand-cost-protection-btn">Button</div>
+</div>
+```
+
+Pretty nice if I say so myself :)
+
+The UI component system is relatively straightforward to expand on by just fiddling around with the `hs-core/hs-ui-components.ts` and `types/hs-ui-types.ts`.
+
+### HSPrototypes
+
+File: `hs-prototypes.ts`  
+Types: `hs-proto-types.ts`
+
+The HSPrototypes module encapsulates prototype extensions.
+
+Current prototype extensions are:
+
+**Delegate event listeners**
+
+Prototype extensions:
+
+```TypeScript
+Element.prototype.delegateEventListener
+Document.prototype.delegateEventListener
+```
+
+These mimic the behaviour of [jQuery's](https://api.jquery.com/on/) `.on()`-function, but for the delegate listener cases, meaning that with these extensions set, one can do something like:
+
+```TypeScript
+document.querySelector('#some-element').delegateEventListener('click', '.some-child', function(e) { ... });
+
+// or
+
+document.delegateEventListener('click', '.some-child', function(e) { ... });
+```
+
+The delegateEventListener also supports optional argument `singleton`, which when set to true, will automatically prevent duplicate delegate event listeners from being created:
+
+```TypeScript
+document.delegateEventListener('click', '.some-child', function(e) { ... }, true);
+```
+
+**Remove delegate event listeners**
+
+Prototype extensions:
+
+```TypeScript
+Element.prototype.removeDelegateEventListener
+Document.prototype.removeDelegateEventListener
+```
+
+These mimic the behaviour of [jQuery's](https://api.jquery.com/off/) `.off()`-function, but for the delegate listener cases. Can be used to remove event listeners created with `delegateEventListener` if you have stored a handle to the event callback.
+
+**Typed entries**
+
+Prototype extensions:
+
+```TypeScript
+Object.typedEntries
+```
+
+When working with TypeScript, the native `Object.entries` doesn't work so well. Because of this, we extend `Object` with `typedEntries`, which is the same as `Object.entries` but it is type-aware and works well with TypeScript. It can be used basically as an in-place replacement for `Object.entries`:
+
+```TypeScript
+// Normal Object.entries(), which doesn't work well with TS
+for (const [key, value] of Object.entries(someObject)) { ... }
+
+// Customer Object.typedEntries(), which works well with TS
+// key and value ARE TYPED INSIDE THE LOOP 
+for (const [key, value] of Object.typedEntries(someObject)) { ... }
+```
+
+## Mod modules
+
+These are the modules which actually change something with the game or implement QoL modifications to the game.
+
+### HSCodes
+
+Changes the promotion code input prompt/modal to include all reusable promotion codes and makes them copy-on-click.
+
+### HSHepteracts
+
+Implements the following QoL functionalities:
+
+- In-game hepteract ratio display
+- "Quick expand and max" functionality when the user clicks one of the hepteract icons
+- "Quick expand and max" hepteract cost protection, which won't let the user quick expand a hepteract if it would cost too much
+
+### HSPotions
+
+Adds "Buy 10x" and "Consume 10x" buttons to potions interface.
+
+### HSTalismans
+
+Makes the "Buy All"-button in the talisman interface behave better.
