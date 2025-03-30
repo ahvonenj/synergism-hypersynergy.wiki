@@ -155,6 +155,34 @@ Resulting in an HTML output like this:
 
 Pretty nice if I say so myself :)
 
+**Support for all common CSS properties**
+
+As of 30.3.2025 All HSUI Components support all the common CSS properties. These can be supplied with the `styles` option like so:
+
+```TypeScript
+hsui.replaceTabContents(4, 
+    HSUIC.Grid({ 
+        html: [
+            HSUIC.Div({ id: 'hs-panel-debug-mousepos' }),
+        ],
+        // All the supported CSS properties withing "styles" are typed, so your IDE will automatically suggest them
+        // We could have e.g. width, height, margin, etc. here
+        styles: {
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gridTemplateRows: '1fr',
+            columnGap: '5px',
+            rowGap: '5px'
+        }
+    })
+);
+```
+
+The CSS property keys use the same convention as React, so for example if you want to supply the `margin-top` CSS property, you'd give it as `marginTop` (camelCase) and the HSUIC will automatically convert it to the valid `margin-top` (kebab-case) CSS property.
+
+You can find all supported CSS properties listed in the `types/hs-ui-types.ts` file under `HSUICCSSProperties` interface.
+
+**Expanding / making more HSUI Components**
+
 The UI component system is relatively straightforward to expand on by just fiddling around with the `hs-core/hs-ui-components.ts` and `types/hs-ui-types.ts`.
 
 ### HSPrototypes
