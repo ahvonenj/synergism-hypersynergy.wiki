@@ -221,6 +221,17 @@ for (const [key, value] of Object.entries(someObject)) { ... }
 for (const [key, value] of Object.typedEntries(someObject)) { ... }
 ```
 
+### HSMouse
+
+The HSMouse module is a static class and holds information about the mouse, such as it's position. This module is aimed to be used as sort of a "single source of truth" for everything mouse related.
+
+**Get mouse position**
+
+```TypeScript
+// returns HSMousePosition: { x: number, y: number }
+HSMouse.getPosition();
+```
+
 ## Mod modules
 
 These are the modules which actually change something with the game or implement QoL modifications to the game.
