@@ -26,11 +26,11 @@ javascript:(function() {
 })();
 ```
 
-Alertnatively the same loader code can be found in [here](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/release/loader/loader.js).
+Alertnatively the same loader code can be found in [here](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/release/loader/loader.js).
 
 **Example:**
 
-![image](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/bookmark_v2.png?raw=true)  
+![image](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/bookmark_v2.png?raw=true)  
 
 # Enable the mod
 
