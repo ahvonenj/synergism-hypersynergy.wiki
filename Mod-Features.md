@@ -2,7 +2,7 @@
 
 Reformats the promotion code modal and displays the additional reusable promotion codes `:unsmith:` and `:antismith:` right in the modal. The codes can be clicked to automatically copy them into the input box.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/promo_code_2_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/promo_code_2_sm.png?raw=true)
 
 # Talisman fragment BUY ALL button enhanced
 
@@ -10,19 +10,19 @@ Changes the behavior of the BUY ALL button for talisman fragments like so that w
 
 If the BUY ALL button hasn't been clicked for 3 seconds, the "buy loop" will automatically reset back to blue fragments. This is to ensure that most resources will be spent on blue fragments after e.g. idling for a while.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/frags_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/frags_sm.png?raw=true)
 
 # Potion buttons
 
 Adds `BUY 10x` and `CONSUME 10x` buttons for both potions.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/potions_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/potions_sm.png?raw=true)
 
 # Quick expand + max for hepteracts
 
 Adds a new click behavior to the hepteract images / icons. When a hepteract image / icon is clicked, the hepteract in question will be automatically expanded and maxed. This can be more or less "spam clicked" to quickly expand and max each hepteract.
 
-**![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/hepteracts_sm.png?raw=true)**
+**![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hepteracts_sm.png?raw=true)**
 
 ## Hepteract expand cost protection
 
@@ -32,14 +32,14 @@ Quick expand comes with cost protection setting which will prevent you from quic
 
 The mod adds a new button to the top right corner of the window, which opens the mod panel when clicked. Currently the panel contains only a "Log" tabs, but more features such as different mod settings and toggles might be added in the future.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/panel_sm.png)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/panel_sm.png)
 
 # In-game corruptions / runs reference sheet
 
 You can open a reference sheet in-game to quickly look up recommended corruption setups for your runs.  
 *(Original sheet by Discord user awWhy, Updated with new corruption orders and names by myself)*
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/ref_sheet_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ref_sheet_sm.png?raw=true)
 
 # In-game hepteract ratios
 
@@ -57,20 +57,20 @@ So for example:
 - ACC/BST/MLT: 10.00 / 15.00 / 1 - You have 10x (more) ACC relative to MLT and 15x (more) BST relative to MLT
 - CHR/ACC: 120.00 / 1 - You have 120x (more) CHR relative to ACC
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/ratios_2_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ratios_2_sm.png?raw=true)
 
 # Game notification opacity control
 
 Adjust the game notification opacity through the mod's panel.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/settings_sm.png?raw=true)
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/opacity_control_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/settings_sm.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/opacity_control_sm.png?raw=true)
 
 # Reactive mouse hover and Auto click
 
 Two toggleable settings to make your mouse more useful.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/mouse_stuff.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/mouse_stuff.png?raw=true)
 
 ## Reactive mouse hover
 
@@ -94,4 +94,4 @@ With this setting enabled, the values will get updated when SHIFT is held - this
 
 The mod logs all of the relevant info into a built-in log view, which can be viewed from the mod's panel. All log messages are contextualized, so you'll know which mod's module is saying what.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/log_colors.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/log_colors.png?raw=true)
