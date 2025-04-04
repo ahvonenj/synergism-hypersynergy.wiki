@@ -260,6 +260,57 @@ The HSMouse module is a static class and holds information about the mouse, such
 HSMouse.getPosition();
 ```
 
+### HSShadowDOM
+
+This module is an interesting one and there might be powerful use cases for it later on. HSShadowDOM module is used to attach and detach elements from the DOM. Elements which are detached from DOM, but kind of sort of still exist as e.g. objects on JavaScript's side are called `shadows` and they technically exist in the `Shadow DOM` at that point.
+
+Right now I am using HSShadowDOM with the "hepteract quick expand and max" feature of the mod to suppress the alert- and confirmation modals which would normally pop up when trying to expand or max hepteracts like so:
+
+```TypeScript
+// Get instance of the Shadow DOM module
+const shadowDOM = HSModuleManager.getModule<HSShadowDOM>('HSShadowDOM');
+
+if(shadowDOM) {
+    // Query for the modal background and confirm modal elements
+    const bg = await HSElementHooker.HookElement('#transparentBG') as HTMLElement;
+    const confirm = await HSElementHooker.HookElement('#confirmationBox') as HTMLElement;
+
+    if(bg && confirm) {
+        // Create shadows of the modal background and confirm modal elements
+        // (this detaches them from DOM)
+        const bgShadow = shadowDOM.createShadow(bg);
+        const confirmShadow = shadowDOM.createShadow(confirm);
+
+        // Perform our cap- and max button clicking
+        if(bgShadow && confirmShadow) {
+            capBtn.click();
+            await HSUtils.wait(5);
+            (confirm.querySelector('#confirmWrapper > #confirm > #ok_confirm') as HTMLButtonElement).click();
+            await HSUtils.wait(5);
+            (confirm.querySelector('#alertWrapper > #alert > #ok_alert') as HTMLButtonElement).click();
+            await HSUtils.wait(5);
+            craftMaxBtn.click();
+            await HSUtils.wait(5);
+            (confirm.querySelector('#confirmWrapper > #confirm > #ok_confirm') as HTMLButtonElement).click();
+            await HSUtils.wait(5);
+            (confirm.querySelector('#alertWrapper > #alert > #ok_alert') as HTMLButtonElement).click();
+            await HSUtils.wait(5);
+
+            // Attach the elements back to the DOM by destroying the shadows
+            shadowDOM.destroyShadow(bgShadow);
+            shadowDOM.destroyShadow(confirmShadow);
+        }
+    }
+} else {
+    HSLogger.warn(`Could not get HSShadowDOM module`, this.context);
+}
+```
+
+The reason why we don't e.g. want to get rid of the elements is that the game needs them to exist and to be able to find the elements. Detached shadow elements gets us best of the both worlds - we can get rid of arbitrary elements while still having them exist for the game.
+
+MDN Documentation about Shadow DOM: https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM  
+Some plans / investigation for Shadow DOM use cases in this project: https://github.com/ahvonenj/synergism-hypersynergy/issues/2
+
 ## Mod modules
 
 These are the modules which actually change something with the game or implement QoL modifications to the game.
