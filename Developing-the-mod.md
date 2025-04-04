@@ -26,7 +26,7 @@ package.json contains two scripts `build` and `dev`. Either one can be used by r
 
 To run the mod in the browser, I have included a `loader.js` in the `src/loader` folder. The current idea is to make a new bookmark and simply paste all of the code in `loader.js` into it.
 
-![](https://github.com/ahvonenj/synergism-hypersynergy/blob/main/doc/img/loader_bookmark.png?raw=true)
+![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loader_bookmark.png?raw=true)
 
 ### Serving the mod
 
