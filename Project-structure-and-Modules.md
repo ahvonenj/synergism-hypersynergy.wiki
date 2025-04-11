@@ -311,6 +311,13 @@ The reason why we don't e.g. want to get rid of the elements is that the game ne
 MDN Documentation about Shadow DOM: https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM  
 Some plans / investigation for Shadow DOM use cases in this project: https://github.com/ahvonenj/synergism-hypersynergy/issues/2
 
+### HSGlobal
+
+HSGlobal module acts as kind of a static configuration object for all other modules as well as for other data which should be globally available and globally configurable.
+
+HSGlobal class is tightly tied to the `IHSGlobal` interface which should be extended / modified when introducing new global configurations.
+
+
 ## Mod modules
 
 These are the modules which actually change something with the game or implement QoL modifications to the game.
@@ -334,3 +341,11 @@ Adds "Buy 10x" and "Consume 10x" buttons to potions interface.
 ### HSTalismans
 
 Makes the "Buy All"-button in the talisman interface behave better.
+
+### HSAmbrosia
+
+Allows the player to assign any of the ambrosia upgrade icons as icons for their ambrosia loadouts by simply dragging any of the ambrosia upgrade icons to any of the ambrosia loadout slots.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
+</picture>
