@@ -95,3 +95,11 @@ With this setting enabled, the values will get updated when SHIFT is held - this
 The mod logs all of the relevant info into a built-in log view, which can be viewed from the mod's panel. All log messages are contextualized, so you'll know which mod's module is saying what.
 
 ![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/log_colors.png?raw=true)
+
+# Ambrosia loadout icons
+
+The ambrosia loadout icons feature lets you assign any of the ambrosia upgrade icons as a loadout icon for any of your ambrosia loadouts - simply drag any of the ambrosia upgrade icons to any of the loadout slots. Assigned icons persist and will be automatically assigned back when the mod loads!
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
+</picture>
