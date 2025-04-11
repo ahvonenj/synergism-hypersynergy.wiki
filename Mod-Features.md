@@ -1,6 +1,8 @@
 # Promotion code injection
 
-Reformats the promotion code modal and displays the additional reusable promotion codes `:unsmith:` and `:antismith:` right in the modal. The codes can be clicked to automatically copy them into the input box.
+Reformats the promotion code modal and displays the additional reusable promotion codes `:unsmith:` and `:antismith:` right in the modal.
+
+**Note:** The codes can be clicked to automatically copy them into the input box.
 
 ![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/promo_code_2_sm.png?raw=true)
 
@@ -30,9 +32,25 @@ Quick expand comes with cost protection setting which will prevent you from quic
 
 # Mod panel
 
-The mod adds a new button to the top right corner of the window, which opens the mod panel when clicked. Currently the panel contains only a "Log" tabs, but more features such as different mod settings and toggles might be added in the future.
+The mod adds a new button to the top right corner of the window, which opens the mod panel when clicked.
 
 ![](https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/panel_sm.png)
+
+## Log tab
+
+Log tab contains the mod's log where the mod and the different components of the log can output all kinds of information, warnings and errors.
+
+## Tools tab
+
+Tools tab contains various tools introduced by the mod.
+
+## Settings tab
+
+Settings tabs lists the mod's configurable settings. Certain mod's features can be configured or toggled on / off from here.
+
+## Debug tab
+
+Debug tab is mainly a place for debug information about the mod. Currently only the current mouse position is output there.
 
 # In-game corruptions / runs reference sheet
 
@@ -99,6 +117,8 @@ The mod logs all of the relevant info into a built-in log view, which can be vie
 # Ambrosia loadout icons
 
 The ambrosia loadout icons feature lets you assign any of the ambrosia upgrade icons as a loadout icon for any of your ambrosia loadouts - simply drag any of the ambrosia upgrade icons to any of the loadout slots. Assigned icons persist and will be automatically assigned back when the mod loads!
+
+**Note:** Right click on any of the loadout slots to clear the assigned icon.
 
 <picture>
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
