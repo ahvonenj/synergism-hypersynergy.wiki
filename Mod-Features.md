@@ -28,7 +28,7 @@ Adds a new click behavior to the hepteract images / icons. When a hepteract imag
 
 ## Hepteract expand cost protection
 
-Quick expand comes with cost protection setting which will prevent you from quick expanding your hepteracts if the cost would exceed a configurable limit. It is enabled by default at set to 50% of your current hepteracts.
+Quick expand comes with cost protection setting which will prevent you from quick expanding your hepteracts if the cost would exceed a configurable limit. It is enabled by default and set to 50% of your current hepteracts.
 
 # Mod panel
 
