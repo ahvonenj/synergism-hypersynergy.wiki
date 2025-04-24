@@ -133,5 +133,5 @@ The quickbar allows you to quickly switch between ambrosia loadouts without havi
 The quickbar supports custom ambrosia loadout icons introduced in 2.5.1 and will stay in sync with the actual loadout menu within the ambrosia menu.
 
 <picture>
-  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia-quickbar-sm.jpg?raw=true" width="400" />
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia-quickbar.png?raw=true" width="400" />
 </picture>
