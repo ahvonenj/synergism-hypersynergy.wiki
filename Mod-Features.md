@@ -123,3 +123,15 @@ The ambrosia loadout icons feature lets you assign any of the ambrosia upgrade i
 <picture>
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
 </picture>
+
+# Ambrosia loadout quickbar
+
+The ambrosia loadout quickbar can be toggled on or off in the mod's settings and when enabled, it will be always accessible in the page's header.
+
+The quickbar allows you to quickly switch between ambrosia loadouts without having to open the ambrosia menu.
+
+The quickbar supports custom ambrosia loadout icons introduced in 2.5.1 and will stay in sync with the actual loadout menu within the ambrosia menu.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia-quickbar-sm.jpg?raw=true" width="400" />
+</picture>
