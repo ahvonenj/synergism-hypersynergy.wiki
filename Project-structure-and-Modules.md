@@ -10,47 +10,62 @@ The mod tries to be modular and therefore all functionality has been split into 
 
 File: `hs-elementhooker.ts`  
 
-This module is intended to offer an easy way to basically `await` for `document.querySelector` to guarantee that the queried element is found in DOM. The same class also exposes a method called `watchElement`, which allows one to setup a more permanent (MutationObserver based) watch on an element in the DOM for value changes. The HSHepteracts module uses it to watch for changes in the hepteract meter values to update hepteract ratios whenever the user expands their hepteracts:
+This module tries to solve two things:
+
+- Implement an easy way to basically `await` for `document.querySelector` to guarantee that the queried element is found in DOM. (hookElement)
+- Implement an easy way to watch for changes in some element (watchElement)
+
+**hookElement method**
+
+**watchElement method**
+
+The module exposes a method called `watchElement`, which allows one to setup a more permanent (MutationObserver based) watch on an element in the DOM for value changes. The HSHepteracts module uses it to e.g. watch for changes in the hepteract meter values to update hepteract ratios whenever the user expands their hepteracts:
 
 ```TypeScript
-HSElementHooker.watchElement(meter, (value) => {
-    if(boxName in self.#boxCounts) {
-        (self.#boxCounts as any)[boxName] = value;
-        
-        if(Object.values(self.#boxCounts).every(v => v > 0)) {
-            self.#hyperToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.hyperrealism);
-            self.#challengeToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.challenge);
-            self.#boostToAcceleratorRatio = Math.round(self.#boxCounts.accelerator / self.#boxCounts.acceleratorBoost);
-            self.#multiplierToAcceleratorRatio = Math.round(self.#boxCounts.accelerator / self.#boxCounts.multiplier);
-            self.#acceleratorToChronosRatio = Math.round(self.#boxCounts.chronos / self.#boxCounts.accelerator);
-
-            if(this.#ratioElementA && this.#ratioElementB && this.#ratioElementC) {
-                this.#ratioElementA.innerText = `CHR/HYP/CHL: 1 / ${self.#hyperToChronosRatio.toFixed(2)} / ${self.#challengeToChronosRatio.toFixed(2)}`;
-                this.#ratioElementB.innerText = `ACC/BST/MLT: 1 / ${self.#boostToAcceleratorRatio.toFixed(2)} / ${self.#multiplierToAcceleratorRatio.toFixed(2)}`;
-                this.#ratioElementC.innerText = `CHR/ACC: 1 / ${self.#acceleratorToChronosRatio.toFixed(2)}`;
-            }
-        }
-    } else {
-        HSLogger.warn(`Key ${boxName} not found in #boxCounts`, self.context);
+HSElementHooker.watchElement(self.#ownedHepteractsElement, (value) => {
+    try {
+        const hepts = parseFloat(value);
+        self.#ownedHepteracts = hepts;
+    } catch (e) {
+        HSLogger.error(`Failed to parse owned hepteracts`, self.context);
     }
-}, (value) => {
-    if(typeof value === 'string') {
-        const split = value.split('/');
 
-        try {
-            if(split && split[1]) {
-                return parseFloat(split[1]);
-            }
-        } catch (e) {
-            HSLogger.warn(`Parsing failed for ${split}`, self.context);
-            return '';
-        }
+    self.#watchUpdatePending = false;
+}, 
+{
+    greedy: true,
+    overrideThrottle: true,
+    valueParser: (element) => {
+        const subElement = element.querySelector('span');
+        const value = subElement?.innerText;
+        return value;
     }
-    return '';
 });
 ```
 
-The first callback `watchElement` takes is the callback for when the value changes. Optionally a second callback can be supplied which is a parser function for the element's value. The value is first parsed according to the supplied parser function and the parsed value is then passed to the value change callback.
+The `watchElement` method takes three parameters:
+
+- **element: HTMLElement** (the element to be watched
+- **callback: (currentValue: any) => void** (the callback to be called with the parsed value when changes have been detected)
+- **watcherOptions?: HSWatcherOptions** (an object containing different options for the watcher)
+
+HSWatcherOptions:
+
+```TypeScript
+export interface HSWatcherOptions {
+    valueParser?: (watchedElement: HTMLElement, mutations: MutationRecord[]) => any
+    greedy?: boolean;
+    overrideThrottle?: boolean;
+    characterData?: boolean;
+    childList?: boolean;
+    subtree?: boolean;
+    attributes?: boolean;
+    attributeOldValue?: boolean;
+    attributeFilter?: string[];
+}
+```
+
+The callback `watchElement` takes is the callback for when the value changes and has been parsed. Optionally a `valueParser` can be supplied which is a parser function for the element's value. The value is first parsed according to the supplied parser function and the parsed value is then passed to the value change callback.
 
 ### HSLogger
 
@@ -317,6 +332,68 @@ HSGlobal module acts as kind of a static configuration object for all other modu
 
 HSGlobal class is tightly tied to the `IHSGlobal` interface which should be extended / modified when introducing new global configurations.
 
+### HSGameState
+
+Module implemented: 26.4.2025
+
+This module watches for changes in different game states. Currently I've only set it to watch for changes in two types of UI view changes:
+
+- When the "main view" is changed (user switches from e.g. challenge tab to cube tab and so on)
+- When "cube tab" is changes (user switches from e.g. cube tribute tab to hepteract forge tab)
+
+The idea of this module is that code can **subscribe** to these changes and trigger a callback when such change is detected. Currently I am using this module with the `HSHepteracts` module to dynamically either start or stop the `ownedHepteracts` watch depending on if the hepteract tab is visible or not. 
+
+The `ownedHepteracts` watch is a sort of a "high frequency" watch because I want to be able to spam the quick expand and max as quickly as possible, which means that the value of `ownedHepteracts` needs to be updated as fast as possible.
+
+Example:
+
+```TypeScript
+const gameStateMod = HSModuleManager.getModule<HSGameState>('HSGameState');
+
+if(gameStateMod) {
+    gameStateMod.subscribeGameStateChange(GAME_STATE_CHANGE.MAIN_VIEW, (prevView, currentView) => {
+        if(currentView.getId() !== MAIN_VIEW.CUBES && gameStateMod.getCurrentCubeView().getId() === CUBE_VIEW.HEPTERACT_FORGE) {
+            if(self.#ownedHepteractsWatch) {
+                HSLogger.debug("Hepteract forge view closed, stopping watch", this.context);
+                HSElementHooker.stopWatching(self.#ownedHepteractsWatch);
+            }
+        } 
+    });
+
+    gameStateMod.subscribeGameStateChange(GAME_STATE_CHANGE.CUBE_VIEW, async (prevView, currentView) => {
+        if(currentView.getId() === CUBE_VIEW.HEPTERACT_FORGE) {
+            HSLogger.debug("Hepteract forge view opened, starting watch", this.context);
+            self.#ownedHepteractsElement = await HSElementHooker.HookElement('#hepteractQuantity') as HTMLElement;
+
+            // Sets up a watch to watch for changes in the element which shows owned hepteracts amount
+            self.#ownedHepteractsWatch = HSElementHooker.watchElement(self.#ownedHepteractsElement, (value) => {
+                try {
+                    const hepts = parseFloat(value);
+                    self.#ownedHepteracts = hepts;
+                } catch (e) {
+                    HSLogger.error(`Failed to parse owned hepteracts`, self.context);
+                }
+
+                self.#watchUpdatePending = false;
+            }, 
+            {
+                greedy: true,
+                overrideThrottle: true,
+                valueParser: (element) => {
+                    const subElement = element.querySelector('span');
+                    const value = subElement?.innerText;
+                    return value;
+                }
+            });
+        } else if(prevView.getId() === CUBE_VIEW.HEPTERACT_FORGE) {
+            if(self.#ownedHepteractsWatch) {
+                HSLogger.debug("Hepteract forge view closed, stopping watch", this.context);
+                HSElementHooker.stopWatching(self.#ownedHepteractsWatch);
+            }
+        }
+    });
+}
+```
 
 ## Mod modules
 
