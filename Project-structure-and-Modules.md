@@ -426,3 +426,76 @@ Allows the player to assign any of the ambrosia upgrade icons as icons for their
 <picture>
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
 </picture>
+
+### HSPatches
+
+Allows for implementing various kinds of patches for the game.
+
+Patches are integrated with HSSettings so that the user can toggle the patches on or off. Here is an example patch setting in `hs-settings.json`:
+
+```json
+"patch_ambrosiaViewOverflow": {
+    "settingName": "patch_ambrosiaViewOverflow",
+    "settingDescription": "Fix ambrosia view overflow",
+    "settingHelpText": "This patch fixes an overflow issue in the ambrosia view which makes the page jump around when hovering over ambrosia upgrades.",
+    "settingType": "boolean",
+    "enabled": false,
+    "settingAction": "patch",
+    "patchConfig": {
+        "patchName": "AmbrosiaViewOverflow"
+    },
+    "settingControl": {
+        "controlType": "switch",
+        "controlGroup": "patch",
+        "controlEnabledId": "hs-setting-patch-ambrosia-view-overflow-btn"
+    }
+},
+```
+
+For a setting to be considered a "patch setting", these must apply:
+
+- The setting contains `patchConfig`-key with `patchName` subkey
+- The `patchName` subkey must refer to a key in `#patchCollection` found in `hs-modules/hs-patches.ts` (*)
+- `settingControl.controlGroup` should be "patch"
+- I recommend to name patch settings like "patch_<patchname>"
+
+And to implement the actual patch:
+
+First, add a new typescript file in `/patches` and give it a name. An example path file contents look like this:
+
+```TypeScript
+import { HSElementHooker } from "../hs-core/hs-elementhooker";
+import { HSPatch } from "./hs-patch";
+
+export class PATCH_TestPatch extends HSPatch {
+    async applyPatch(): Promise<void> {
+        const buildingBtn = await HSElementHooker.HookElement('#buildingstab') as HTMLButtonElement;
+        buildingBtn.style.color = 'red';
+    }
+
+    async revertPatch(): Promise<void> {
+        const buildingBtn = await HSElementHooker.HookElement('#buildingstab') as HTMLButtonElement;
+        buildingBtn.style.color = '';
+    }
+}
+```
+
+So the patch class should:
+
+- Be named like `PATCH_<patchname>`
+- Extend `HSPatch` class
+- Implement `applyPatch` method which when called enables the patch
+- Implement `revertPatch` method which when called should disable / revert the patch
+
+After you have your patch file written, add a new entry to `#patchCollection` found in `hs-modules/hs-patches.ts`:
+
+```TypeScript
+#patchCollection: Record<string, new (patchName: string) => HSPatch> = {
+    "AmbrosiaViewOverflow": PATCH_AmbrosiaViewOverflow,
+    "TestPatch": PATCH_TestPatch,
+};
+```
+
+Make sure that the string key matches `patchName` in `hs-settings.json` and that the key value (the class name) matches the name of the patch class you created. This maps the patch to the setting.
+
+With all these done, the mod should handle everything else automatically for you such as rendering the patch setting toggle into the settings menu of the mod's panel, handling applying and reverting the patch you've made and persisting the state of the patch toggle through reloads.
