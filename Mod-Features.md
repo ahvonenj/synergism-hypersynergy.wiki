@@ -107,6 +107,20 @@ So for example:
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/hept_ratios_hd.png?raw=true" width="500" />
 </picture>
 
+# Display "next max cost" for hepteracts in UI
+
+For "normal" hepteracts, the next max HEPTERACT cost is displayed in the UI
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/hept_max_cost_hd.png?raw=true" width="500" />
+</picture>
+
+For the quark hepteract, the next max QUARK cost is displayed in the UI
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/quark_max_cost_hd.png?raw=true" width="500" />
+</picture>
+
 # Game notification opacity control
 
 Adjust the game notification opacity through the mod's panel.
@@ -156,7 +170,7 @@ The ambrosia loadout icons feature lets you assign any of the ambrosia upgrade i
 **Note:** Right click on any of the loadout slots to clear the assigned icon.
 
 <picture>
-  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/loadout_icons.gif?raw=true" width="400" />
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia_icons_2.gif?raw=true" width="400" />
 </picture>
 
 # Ambrosia loadout quickbar
@@ -169,4 +183,14 @@ The quickbar supports custom ambrosia loadout icons introduced in 2.5.1 and will
 
 <picture>
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia-quickbar.png?raw=true" width="400" />
+</picture>
+
+# Toggleable patches
+
+## Ambrosia view overflow patch
+
+Prevents the page from jumping around due to overflow in the ambrosia view.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/overflow_patch_hd.png?raw=true" width="400" />
 </picture>
