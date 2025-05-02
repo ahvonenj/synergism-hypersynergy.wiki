@@ -395,6 +395,10 @@ if(gameStateMod) {
 }
 ```
 
+### HSStorage
+
+Please refer to [Mod Framework Quick Reference / Persisting Data](https://github.com/ahvonenj/synergism-hypersynergy/wiki/Mod-Framework-Quick-Reference#persisting-data-saving-and-loading-from-localstorage)
+
 ## Mod modules
 
 These are the modules which actually change something with the game or implement QoL modifications to the game.
