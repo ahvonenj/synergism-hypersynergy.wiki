@@ -185,6 +185,28 @@ The quickbar supports custom ambrosia loadout icons introduced in 2.5.1 and will
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/ambrosia-quickbar.png?raw=true" width="400" />
 </picture>
 
+# Ambrosia loadout auto switcher
+
+Ambrosia loadout auto switcher will automatically change your ambrosia loadout into the configured loadouts when TIME or ADD buttons are pressed (also works for ADD ALL and ADDx1).
+
+**Important**
+
+For the auto loadout switcher to work, the text in the loadout settings under "Current loadout state" needs to be green and read something like "blueberryLoadout1" which indicates that the mod is aware of your current loadout. If it says **Unknown** or it's red, the auto loadout switcher WILL NOT WORK.
+
+To make it not say **Unknown**, simply go to the ambrosia page and switch to any ambrosia loadout. You should only need to do this once, ever. This lets the mod know your current loadout and signal it to begin tracking it.
+
+To be honest, in the version 2.6.2, the mod doesn't actually need it for anything yet, but it will in the future to be able to automatically restore the loadout back to what it was. I wanted to implement and add it in already. 
+
+**Auto loadout settings**
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/loadout_autoswitch_settings.png?raw=true" width="400" />
+</picture>
+
+**Another note**
+
+Remember to switch your loadout back after using the TIME or ADD code :) In version 2.6.2 the mod won't do it automatically yet, but the feature is still good so we don't accidentally use the codes without being in a proper loadout ever again.
+
 # Toggleable patches
 
 ## Ambrosia view overflow patch
