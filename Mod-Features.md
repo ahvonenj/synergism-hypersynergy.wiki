@@ -1,3 +1,11 @@
+# FEATURES
+
+Something for everyone - yes - you too. Play around with the features and toggle off the ones which are not your cup of tea.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/features.png?raw=true" width="400" />
+</picture>
+
 # Promotion code injection
 
 Reformats the promotion code modal and displays the additional reusable promotion codes `:unsmith:` and `:antismith:` right in the modal.
@@ -215,4 +223,48 @@ Prevents the page from jumping around due to overflow in the ambrosia view.
 
 <picture>
   <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/overflow_patch_hd.png?raw=true" width="400" />
+</picture>
+
+## Shop item names patch
+
+Bring the actual names of the items in the quark shop to the visible spectrum with the shop item names patch. This patch prepends the shop item names before their descriptions when you hover over the items in the quark shop.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/shopnames.gif?raw=true" width="400" />
+</picture>
+
+# Programmatic (read) access to game data in real time!
+
+Game Data Sniffing (GDS) allows access to non-computed game data values in real time through the mod. For computed values [there's some additional work to be done](https://github.com/ahvonenj/synergism-hypersynergy/wiki/Game-Data-and-Calculations).
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/data.gif?raw=true" width="400" />
+</picture>
+
+# Extended save file exporting for Ambrosia Heater
+
+This extended version of save data contains various useful calculations done by the mod to make the [Ambrosia Heater](https://docs.google.com/spreadsheets/d/1v02fjAeAHtLBMB5-7Spz5OHVb-eEDg7m5ISi5Mk0YAY/edit?usp=sharing) calculate even better results and with less effort from you!
+
+The data export button will automatically copy a Base64 save string to your clipboard, which you can then paste in to the heater.
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/heater.png?raw=true" width="400" />
+</picture>
+
+# Ambrosia minibars
+
+Ever wanted to monitor your red- and blue ambrosia bar progress no matter where you are? Me neither. To solve this non-issue, the mod offers toggleable ambrosia minibars!
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/minibars.gif?raw=true" width="400" />
+</picture>
+
+# Ambrosia loadout idle swapper
+
+Very idle and very cool. Simply set up two loadouts; one for when either of the ambrosia bars is full and one for when they are not, and the idle swapper will swap between them.
+
+**Note:** With great power comes great responsibility and while the mod could technically swap the loadout at any time, it will by design only do so when you are in the ambrosia view. It's an IDLE swapper after all, not "do whatever in the meanwhile swapper".
+
+<picture>
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/swapper.gif?raw=true" width="400" />
 </picture>
