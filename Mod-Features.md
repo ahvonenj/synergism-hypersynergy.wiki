@@ -222,7 +222,7 @@ Remember to switch your loadout back after using the TIME or ADD code :) In vers
 Prevents the page from jumping around due to overflow in the ambrosia view.
 
 <picture>
-  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/overflow_patch_hd.png?raw=true" width="400" />
+  <img src="https://github.com/ahvonenj/synergism-hypersynergy/blob/master/doc/img/hd/overflow_patch_hd.png?raw=true" width="500" />
 </picture>
 
 ## Shop item names patch
